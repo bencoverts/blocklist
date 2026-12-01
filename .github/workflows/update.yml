@@ -71,11 +71,9 @@ jobs:
           
           # Replace summary in README.md between the markers
           awk -v new_block="$summary" '
-          BEGIN { found=0 }
           {
             if ($0 ~ /<!-- SUMMARY:START -->/) {
               print new_block
-              found=1
               skip=1
               next
             }
